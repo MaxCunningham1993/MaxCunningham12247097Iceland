@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Attractions — Iceland Now</title>
+  <meta name="description" content="Top attractions in Iceland: waterfalls, glaciers, geothermal sites, and wildlife." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Iceland Now</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="attractions.html" aria-current="page">Attractions</a>
+        <a href="weather.html">Weather</a>
+        <a href="food.html">Food & Culture</a>
+        <a href="index.html#book" class="cta">Enquire</a>
+      </nav>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Top Attractions</h1>
+    <p class="lead">Filter by region or activity to find your next photo moment.</p>
+
+    <div class="filters">
+      <label>Region
+        <select id="regionFilter">
+          <option value="all">All</option>
+          <option value="south">South Coast</option>
+          <option value="reykjavik">Reykjavík</option>
+          <option value="north">North</option>
+          <option value="west">Westfjords</option>
+        </select>
+      </label>
+      <label>Activity
+        <select id="activityFilter">
+          <option value="all">All</option>
+          <option value="waterfall">Waterfalls</option>
+          <option value="glacier">Glaciers</option>
+          <option value="geothermal">Geothermal</option>
+        </select>
+      </label>
+    </div>
+
+    <div id="attractionList" class="cards">
+      <!-- Example attraction card -->
+      <article class="card" data-region="south" data-activity="waterfall">
+        <img src="https://via.placeholder.com/800x500?text=Skogafoss" alt="Skógafoss waterfall" />
+        <h3>Skógafoss</h3>
+        <p>One of Iceland’s most iconic waterfalls. Best at sunrise for photos.</p>
+        <a class="btn ghost" href="#">Add to itinerary</a>
+      </article>
+
+      <article class="card" data-region="reykjavik" data-activity="geothermal">
+        <img src="https://via.placeholder.com/800x500?text=Blue+Lagoon" alt="Blue Lagoon" />
+        <h3>Blue Lagoon</h3>
+        <p>Popular geothermal spa near Keflavík. Book ahead during peak season.</p>
+        <a class="btn ghost" href="#">Add to itinerary</a>
+      </article>
+
+      <!-- Add more cards as needed -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year2"></span> Iceland Now</p>
+    </div>
+  </footer>
+
+  <script>
+    // Simple client-side filtering
+    document.getElementById('regionFilter').addEventListener('change', filterCards);
+    document.getElementById('activityFilter').addEventListener('change', filterCards);
+    function filterCards() {
+      const r = document.getElementById('regionFilter').value;
+      const a = document.getElementById('activityFilter').value;
+      document.querySelectorAll('#attractionList .card').forEach(card => {
+        const matchesRegion = (r === 'all') || (card.dataset.region === r);
+        const matchesActivity = (a === 'all') || (card.dataset.activity === a);
+        card.style.display = (matchesRegion && matchesActivity) ? '' : 'none';
+      });
+    }
+    document.getElementById('year2').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
