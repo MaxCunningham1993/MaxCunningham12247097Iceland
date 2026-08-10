@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Weather — Iceland Now</title>
+  <meta name="description" content="Seasonal weather guide for Iceland and packing tips." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Iceland Now</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="attractions.html">Attractions</a>
+        <a href="weather.html" aria-current="page">Weather</a>
+        <a href="food.html">Food & Culture</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Weather and Packing</h1>
+    <p class="lead">Quick seasonal guide and a live weather widget for Reykjavík.</p>
+
+    <section class="season-grid">
+      <div>
+        <h3>Summer May–Aug</h3>
+        <p>Midnight sun, mild temps 8–15°C, best for road trips and hiking.</p>
+      </div>
+      <div>
+        <h3>Autumn Sep–Oct</h3>
+        <p>Cooler, aurora season begins, fewer crowds.</p>
+      </div>
+      <div>
+        <h3>Winter Nov–Mar</h3>
+        <p>Cold, short daylight, prime aurora season, bring layers and crampons.</p>
+      </div>
+      <div>
+        <h3>Spring Apr–May</h3>
+        <p>Thawing landscapes, fewer tourists, variable weather.</p>
+      </div>
+    </section>
+
+    <section class="widget">
+      <h2>Live Reykjavík Weather</h2>
+      <div class="weather-placeholder">
+        <strong>Reykjavík</strong> — 4°C, Light breeze — Cloudy
+      </div>
+      <p class="muted small">To integrate live data: add OpenWeatherMap API key and script.</p>
+    </section>
+
+    <section class="packing">
+      <h2>Packing Checklist</h2>
+      <ul>
+        <li>Waterproof jacket and pants</li>
+        <li>Warm base layers and fleece</li>
+        <li>Sturdy hiking boots</li>
+        <li>Camera + tripod for aurora</li>
+        <li>Swimwear for hot springs</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year3"></span> Iceland Now</p>
+    </div>
+  </footer>
+
+  <script>document.getElementById('year3').textContent = new Date().getFullYear();</script>
+</body>
+</html>
